@@ -124,6 +124,17 @@ end
 -- Start
 --------------------------------------------------------------------------------
 
+-- Opens the window once after the installation, and the news once after each update. Never in combat.
+local function welcome()
+	if ns.db.seen == ns.VERSION then return end
+	if InCombatLockdown() then
+		C_Timer.After(3, welcome)
+		return
+	end
+	ns.db.seen = ns.VERSION
+	ns.UI.Open(ns.firstRun and "triggers" or "news")
+end
+
 local boot = CreateFrame("Frame")
 boot:RegisterEvent("ADDON_LOADED")
 boot:RegisterEvent("PLAYER_LOGIN")
@@ -142,6 +153,7 @@ boot:SetScript("OnEvent", function(self, event, arg)
 		ns.Player:Preload()
 	else
 		self:UnregisterEvent("PLAYER_ENTERING_WORLD")
+		C_Timer.After(2, welcome)
 		-- arg: true after a login, false after /reload
 		if arg then C_Timer.After(2, function() ns.Engine:Fire("login") end) end
 	end

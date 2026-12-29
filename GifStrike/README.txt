@@ -1,4 +1,4 @@
-GifStrike 1.2.1
+GifStrike 1.3.0
 ===============
 
 ENGLISH

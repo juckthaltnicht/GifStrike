@@ -22,6 +22,7 @@ lua('ns.UI.Open("library")'); save('library');
 lua('local g = ns.Groups:Create("Kill-Mix") for _, k in ipairs({"skull","bolt","crown","impact"}) do ns.Groups:Toggle(g, "gs:" .. k) end g.mode = "order" ns.Groups:Create("Boss") ns.UI.Open("groups")'); save('groups');
 lua('ns.UI.Open("settings")'); save('settings');
 lua('ns.UI.Open("add")'); save('add');
+lua('ns.UI.Open("news")'); save('news');
 lua('ns.Mover:Open(ns.db.triggers.kill)'); w.tick(); save('mover');
 lua('ns.Mover:Close(false) GifStrikeWindow:Hide()');
 lua('for _, k in ipairs({"kill","crit","loot","levelUp"}) do ns.Player:Play(ns.db.triggers[k]) end'); w.now += 0.6; w.tick(); save('play');

@@ -1,4 +1,4 @@
--- The settings window: triggers, library, groups, settings, add GIFs.
+-- The settings window: triggers, library, groups, settings, add GIFs, news.
 local _, ns = ...
 
 local UI = ns.UI
@@ -573,10 +573,41 @@ function builders.add(page)
 end
 
 --------------------------------------------------------------------------------
+-- What's new
+--------------------------------------------------------------------------------
+
+function builders.news(page)
+	local area = UI.Scroll(page, PW - PAD * 2, PH - PAD)
+	area:SetPoint("TOPLEFT", PAD, -4)
+	local width, y = PW - PAD * 2 - 24, 8
+	for i, entry in ipairs(ns.News) do
+		local title = UI.Text(area.child, i == 1 and 20 or 15, i == 1 and C.accent or C.text)
+		title:SetPoint("TOPLEFT", 0, -y)
+		title:SetText("GifStrike " .. entry.version)
+		y = y + (i == 1 and 38 or 30)
+		for _, line in ipairs(ns.NewsLines(entry)) do
+			local dot = area.child:CreateTexture(nil, "ARTWORK")
+			dot:SetTexture(ns.TEX .. "circle.tga")
+			dot:SetVertexColor(unpack(C.accent))
+			dot:SetSize(6, 6)
+			dot:SetPoint("TOPLEFT", 2, -y - 5)
+			local text = UI.Text(area.child, 13)
+			text:SetPoint("TOPLEFT", 20, -y)
+			text:SetWidth(width - 20)
+			text:SetText(line)
+			y = y + math.ceil(text:GetStringHeight()) + 10
+		end
+		y = y + 18
+	end
+	area:SetContentHeight(y)
+	function page:Refresh() end
+end
+
+--------------------------------------------------------------------------------
 -- Window
 --------------------------------------------------------------------------------
 
-local NAVS = { { "triggers", "bolt" }, { "library", "grid" }, { "groups", "layers" }, { "settings", "gear" }, { "add", "plus" } }
+local NAVS = { { "triggers", "bolt" }, { "library", "grid" }, { "groups", "layers" }, { "settings", "gear" }, { "add", "plus" }, { "news", "star" } }
 
 local function build()
 	local L = ns.L
@@ -676,5 +707,5 @@ function UI.Open(key)
 end
 
 function UI.ToggleWindow()
-	if UI.window and UI.window:IsShown() then UI.window:Hide() else UI.Open(UI.page or "triggers") end
+	if UI.window and UI.window:IsShown() then UI.window:Hide() else UI.Open(UI.page ~= "news" and UI.page or "triggers") end
 end

@@ -62,7 +62,8 @@ local function number(t, key, default, lo, hi)
 end
 
 function Database:Load()
-	if type(GifStrikeDB) ~= "table" then GifStrikeDB = {} end
+	ns.firstRun = type(GifStrikeDB) ~= "table"
+	if ns.firstRun then GifStrikeDB = {} end
 	local db = GifStrikeDB
 	ns.db = db
 	db.version = 1

@@ -55,6 +55,7 @@ npm run build
 | `dev/converter.html`, `dev/converter-core.js`, `dev/converter-texts.js` | Source of the converter page |
 | `dev/art.js` | Draws the bundled animations and icons |
 | `dev/build.js` | Builds the package |
+| `dev/release.js`, `.github/workflows/` | Release every new version on GitHub and CurseForge |
 | `dev/test/` | Tests |
 
 ### Change something
@@ -62,6 +63,7 @@ npm run build
 - **Texts:** edit `GifStrike/Locales/` for the add-on and `dev/converter-texts.js` for the converter.
 - **Triggers:** they are defined in `GifStrike/Core/Triggers.lua`.
 - **Version:** raise it in `GifStrike/GifStrike.toc`, in the first line of `GifStrike/README.txt` and at the top of `GifStrike/CHANGELOG.txt`. The build stops if they differ.
+- **What's new:** add the changes to `GifStrike/Core/News.lua` in every language. The tests compare the English lines with the changelog.
 
 ## License
 

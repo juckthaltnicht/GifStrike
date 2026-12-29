@@ -187,6 +187,7 @@ const ICONS = {
   grid: (x, y) => box(abs(x) - 0.4, abs(y) - 0.4, 0.29, 0.29, 0.1),
   layers: (x, y) => { const q = (o) => (abs(x) * 0.5 + abs(y - o) - 0.36) * 0.85; return min(q(-0.3), min(max(q(0.06), -(q(-0.3) - 0.13)), max(q(0.42), -(q(0.06) - 0.13)))); },
   gear: (x, y) => { const r = hypot(x, y), a = ((atan2(y, x) + PI) / (2 * PI)) * 8, k = abs((a % 1) - 0.5); return max(r - mix(0.8, 0.56, smooth(0.22, 0.34, k)), 0.25 - r); },
+  star: (x, y) => poly(x, y, Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 0.38 : 0.82, a = (i * PI) / 5; return [Math.sin(a) * r, 0.06 - Math.cos(a) * r]; })) - 0.04,
   search: (x, y) => min(ring(hypot(x + 0.14, y + 0.14) - 0.46, 0.085), seg(x, y, 0.24, 0.24, 0.66, 0.66, 0.1)),
   note: (x, y) => min(min(hypot((x + 0.36) * 0.85, y - 0.5) - 0.2, hypot((x - 0.38) * 0.85, y - 0.36) - 0.2), min(min(box(x + 0.17, y + 0.05, 0.055, 0.55), box(x - 0.57, y + 0.17, 0.055, 0.53)), poly(x, y, [[-0.22, -0.62], [0.62, -0.76], [0.62, -0.5], [-0.22, -0.36]]))),
 };

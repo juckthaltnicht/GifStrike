@@ -96,7 +96,7 @@ function client(opts = {}) {
     SetTexCoord(f, l, r, t, b) { [l, r, t, b].forEach((v) => { if (isnum(v, 'SetTexCoord') < 0 || v > 1) bad('texcoord out of range ' + v); }); f.tc = [l, r, t, b]; }, SetBlendMode(f, m) { f.blend = m; }, SetTextureSliceMargins(f, ...m) { need(m, 4, 'SetTextureSliceMargins'); f.slice = m[0]; },
     SetFontObject(f) { f.font = ['Fonts\\FRIZQT__.TTF', 12]; }, GetFont: (f) => (f.font ? [...f.font, ''] : [undefined]), SetFont(f, p, s, fl) { if (!p || typeof fl !== 'string') bad('SetFont: bad arguments'); f.font = [p, isnum(s, 'SetFont')]; return [true]; },
     SetText(f, t) { if (f === GameTooltip) { f.lines_ = [t]; return; } if (f.kind === 'FontString' && !f.font) bad('SetText(): Font not set'); if (t !== undefined && typeof t !== 'string' && typeof t !== 'number') bad('SetText: bad argument'); t = t === undefined ? '' : Lua.tostr(t); const ch = f.text !== t; f.text = t; if (f.kind === 'EditBox' && ch) run(f, 'OnTextChanged', false); },
-    GetText: (f) => [f.text], SetTextColor(f, r, g, b, a = 1) { f.color = [r, g, b, a]; }, SetJustifyH(f, j) { f.just = j; }, SetShadowOffset() {}, SetWordWrap(f, v) { f.wrap = v; }, SetMaxLines(f, n) { f.maxLines = n; }, GetStringWidth: (f) => [measure(f, 0).w], GetUnboundedStringWidth: (f) => [measure(f, 0).w],
+    GetText: (f) => [f.text], SetTextColor(f, r, g, b, a = 1) { f.color = [r, g, b, a]; }, SetJustifyH(f, j) { f.just = j; }, SetShadowOffset() {}, SetWordWrap(f, v) { f.wrap = v; }, SetMaxLines(f, n) { f.maxLines = n; }, GetStringWidth: (f) => [measure(f, 0).w], GetUnboundedStringWidth: (f) => [measure(f, 0).w], GetStringHeight: (f) => [measure(f, f.wrap ? f.w || 0 : 0).h],
     SetAutoFocus() {}, SetTextInsets(f, l) { f.inset = l; }, SetMaxLetters() {}, SetCursorPosition() {}, HighlightText() {}, HasFocus: (f) => [w.focus === f],
     SetFocus(f) { if (w.focus === f) return; if (w.focus) { const o = w.focus; w.focus = null; run(o, 'OnEditFocusLost'); } w.focus = f; run(f, 'OnEditFocusGained'); },
     ClearFocus(f) { if (w.focus === f) { w.focus = null; run(f, 'OnEditFocusLost'); } },
@@ -116,7 +116,7 @@ function client(opts = {}) {
     UIParent, Minimap, GameTooltip, GameFontNormal: region('Font'), STANDARD_TEXT_FONT: 'Fonts\\FRIZQT__.TTF', UISpecialFrames: T({}), SlashCmdList: T({}),
     CreateFrame(kind, name, parent) { if (!['Frame', 'Button', 'EditBox', 'Slider', 'ScrollFrame'].includes(kind)) bad('unknown frame type ' + kind); const f = region(kind, parent); if (name) G.set(name, f); return [f]; },
     GetLocale: () => [opts.locale || 'enUS'], GetTime: () => [w.now], GetCursorPosition: () => w.cursor, IsInGroup: () => [w.inGroup], IsInInstance: () => w.instance,
-    UnitGUID: (u) => [w.units[u]], UnitIsDeadOrGhost: () => [w.dead], UnitCanAttack: () => [w.canAttack],
+    UnitGUID: (u) => [w.units[u]], UnitIsDeadOrGhost: () => [w.dead], InCombatLockdown: () => [!!w.combat], UnitCanAttack: () => [w.canAttack],
     PlaySound(id, ch) { if (typeof id !== 'number') bad('PlaySound: bad id'); w.sounds.push([id, ch]); }, PlaySoundFile(f, ch) { w.sounds.push([f, ch]); },
     SOUNDKIT: T({ IG_MAINMENU_OPTION_CHECKBOX_ON: 856, UI_70_ARTIFACT_FORGE_TRAIT_FIRST_TRAIT: 54126, READY_CHECK: 8960, RAID_WARNING: 8959, LOOT_WINDOW_COIN_SOUND: 120, IG_QUEST_LIST_COMPLETE: 878, ALARM_CLOCK_WARNING_3: 12889, UI_EPICLOOT_TOAST: 31578, AUCTION_WINDOW_OPEN: 5274 }),
     C_AddOns: T({ GetAddOnMetadata: (a, k) => [k === 'Version' ? fs.readFileSync(path.join(ADDON, 'GifStrike.toc'), 'utf8').match(/^## Version: (\S+)/m)[1] : undefined] }), C_EventUtils: T({ IsEventValid: (e) => [w.validEvents(e)] }), C_Timer: T({ After: (s, f) => { w.timers.push([w.now + s, f]); } }),
@@ -138,7 +138,8 @@ function client(opts = {}) {
   w.click = (f, b = 'LeftButton') => { if (!visible(f)) throw new Error('click on a hidden frame'); run(f, 'OnClick', b, false); };
   w.enter = (f) => run(f, 'OnEnter'); w.leave = (f) => run(f, 'OnLeave'); w.run = run; w.visible = visible;
   w.type = (e, t) => { w.focus = e; run(e, 'OnEditFocusGained'); e.text = t; run(e, 'OnTextChanged', true); };
-  w.start = () => { w.fire('ADDON_LOADED', 'GifStrike'); w.fire('PLAYER_LOGIN'); w.fire('PLAYER_ENTERING_WORLD', true, false); };
+  // opts.greet: show the window that opens after an installation or update
+  w.start = () => { w.fire('ADDON_LOADED', 'GifStrike'); if (!opts.greet) w.lua('GifStrikeDB.seen = C_AddOns.GetAddOnMetadata("GifStrike", "Version")'); w.fire('PLAYER_LOGIN'); w.fire('PLAYER_ENTERING_WORLD', true, false); };
   w.each = (f, fn) => { fn(f); f.regions.forEach((r) => fn(r)); f.kids.forEach((k) => w.each(k, fn)); };
   w.byText = (root, text) => { let hit; w.each(root, (r) => { if (!hit && r.kind === 'FontString' && utf8(r.text) === text && visible(r)) hit = r; }); return hit && hit.parent; };
 

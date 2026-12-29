@@ -8,6 +8,7 @@ ns.AddLocale({
 	NAV_groups = "群組",
 	NAV_settings = "設定",
 	NAV_add = "新增 GIF",
+	NAV_news = "更新內容",
 	SEARCH = "搜尋",
 	NOTHING_FOUND = "找不到任何項目。",
 	NONE = "無",

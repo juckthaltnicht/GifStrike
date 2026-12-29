@@ -141,7 +141,7 @@ test('window: every page and control works', () => {
   w.click(w.byText(win, 'Random')); w.click(w.byText(win, 'In order')); assert.equal(db.get('groups').get(1).get('mode'), 'order');
   page('library'); w.click(w.byText(win, 'One')); assert.equal(active(w), 1); let q; w.each(win, (f) => { if (f.kind === 'EditBox' && w.visible(f)) q = f; }); w.type(q, 'zzz'); assert.ok(w.byText(win, 'Nothing found.'));
   page('settings'); for (const f of visit()) if (f.kind === 'Slider' && f.orient === 'HORIZONTAL') w.slide(f, f.min, true); else if (f.w === 38) { w.click(f); w.click(f); } page('add');
-  for (const k of ['triggers', 'library', 'groups', 'settings', 'add']) { page(k); for (const f of visit()) { w.enter(f); w.tick(); w.leave(f); } }
+  for (const k of ['triggers', 'library', 'groups', 'settings', 'add', 'news']) { page(k); for (const f of visit()) { w.enter(f); w.tick(); w.leave(f); } }
   w.lua('GifStrikeWindow:Hide()'); assert.ok(!w.visible(win)); w.click(w.G.get('GifStrikeMinimapButton')); assert.ok(w.visible(win)); w.click(w.G.get('GifStrikeMinimapButton'), 'RightButton'); assert.equal(db.get('enabled'), false);
 });
 
@@ -157,6 +157,23 @@ test('slash commands', () => {
   w.lua('SlashCmdList.GIFSTRIKE("play n%o|cff")'); assert.match(w.log.pop(), /Nothing called "n%ocff"/); w.lua('SlashCmdList.GIFSTRIKE("help")'); assert.ok(w.log.length >= 6); w.lua('SlashCmdList.GIFSTRIKE(nil)');
 });
 
+test('opens once after the installation and after each update, never in combat', () => {
+  const run = (o, combat) => { const w = up({ greet: true, ...o }); w.combat = combat; const wait = () => { for (let i = 0; i < 400; i++) w.tick(); const win = w.G.get('GifStrikeWindow'); return win && w.visible(win) ? w.get('UI', 'page') : null; }; return { w, wait, first: wait() }; };
+  const version = client().get('VERSION');
+  const fresh = run(); assert.equal(fresh.first, 'triggers'); assert.equal(fresh.w.get('db', 'seen'), version); fresh.w.lua('GifStrikeWindow:Hide()'); fresh.w.fire('PLAYER_ENTERING_WORLD', false, false); assert.equal(fresh.wait(), null);
+  for (const saved of ['{}', '{ seen = "1.0.0" }', '{ seen = 5 }']) assert.equal(run({ saved }).first, 'news', saved);
+  assert.equal(run({ saved: `{ seen = "${version}" }` }).first, null);
+  const fight = run({ saved: '{}' }, true); assert.equal(fight.first, null); fight.w.combat = false; assert.equal(fight.wait(), 'news');
+  fight.w.lua('GifStrikeWindow:Hide() SlashCmdList.GIFSTRIKE("")'); assert.equal(fight.w.get('UI', 'page'), 'triggers');
+});
+
+test('news: newest version first, in every language, same as the changelog', () => {
+  const w = client(), top = w.get('News').get(1); assert.equal(top.get('version'), w.get('VERSION'));
+  const lines = (t) => Array.from({ length: t.n }, (_, i) => utf8(t.get(i + 1)));
+  const { notes } = require('../release.js'); assert.deepEqual(lines(top.get('enUS')).map((l) => '- ' + l).join('\n'), notes(fs.readFileSync(path.join(ADDON, 'CHANGELOG.txt'), 'utf8').replace(/\r\n/g, '\n'), top.get('version')));
+  for (let i = 1; i <= w.get('News').n; i++) for (const l of LOCALES.filter((l) => l !== 'esMX')) assert.equal(lines(w.get('News').get(i).get(l)).length, w.get('News').get(i).get('enUS').n, l);
+});
+
 test('old clients without some events still start', () => { const w = up({ validEvents: (e) => /^(ADDON_LOADED|PLAYER_)/.test(e) }); on(w, 'levelUp'); w.fire('PLAYER_LEVEL_UP', 2); assert.equal(active(w), 1); });
 
 test('translations are complete and formats match', () => {
@@ -170,7 +187,7 @@ test('translations are complete and formats match', () => {
 
 test('texts fit in every language', () => {
   const all = {}; for (const l of LOCALES) { const w = up({ locale: l }); w.lua('SlashCmdList.GIFSTRIKE("")'); const win = w.G.get('GifStrikeWindow'), bad = new Set(), add = () => w.overflow(win).forEach((b) => bad.add(b.join(' | ')));
-    for (const k of ['kill', 'multikill', 'crit', 'spell', 'loot', 'miss']) { w.click(w.byText(win, utf8(w.get('L').get('T_' + k)))); trig(w, k).set('copies', 2); add(); trig(w, k).set('mode', 'time'); add(); } w.lua('local _, ns = ... ns.Groups:Create("x") for _, m in ipairs({"random","shuffle","order"}) do ns.db.groups[1].mode = m ns.UI.Open("groups") end'); add(); for (const k of ['library', 'settings', 'add', 'groups']) { w.lua(`local _, ns = ... ns.UI.Open("${k}")`); add(); } if (bad.size) all[l] = [...bad]; }
+    for (const k of ['kill', 'multikill', 'crit', 'spell', 'loot', 'miss']) { w.click(w.byText(win, utf8(w.get('L').get('T_' + k)))); trig(w, k).set('copies', 2); add(); trig(w, k).set('mode', 'time'); add(); } w.lua('local _, ns = ... ns.Groups:Create("x") for _, m in ipairs({"random","shuffle","order"}) do ns.db.groups[1].mode = m ns.UI.Open("groups") end'); add(); for (const k of ['library', 'settings', 'add', 'news', 'groups']) { w.lua(`local _, ns = ... ns.UI.Open("${k}")`); add(); } if (bad.size) all[l] = [...bad]; }
   if (Object.keys(all).length) console.log(JSON.stringify(all, null, 1)); assert.deepEqual(Object.keys(all), []);
 });
 

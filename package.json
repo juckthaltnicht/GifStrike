@@ -7,7 +7,7 @@
     "node": ">=22.2"
   },
   "scripts": {
-    "test": "node --test dev/test/addon.test.js dev/test/converter.test.js",
+    "test": "node --test dev/test/addon.test.js dev/test/converter.test.js dev/test/release.test.js",
     "build": "node dev/build.js",
     "art": "node dev/art.js"
   }
