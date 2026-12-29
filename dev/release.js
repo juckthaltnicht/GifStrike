@@ -1,5 +1,6 @@
 /* Helpers for .github/workflows/release.yml
  * node dev/release.js info     prints the version and writes the release notes
+ * node dev/release.js check    tests the CurseForge token and finds the game versions, uploads nothing
  * node dev/release.js upload   sends the built ZIP to CurseForge (needs CF_API_TOKEN and CF_PROJECT_ID) */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -35,11 +36,16 @@ async function call(url, token, options = {}) {
   return JSON.parse(text);
 }
 
-async function upload() {
+async function check() {
   const token = process.env.CF_API_TOKEN, project = process.env.CF_PROJECT_ID;
   if (!token || !/^\d+$/.test(project || '')) throw new Error('CF_API_TOKEN or CF_PROJECT_ID is missing');
   const gameVersions = pick(await call('/api/game/versions', token), interfaces);
   if (!gameVersions.length) throw new Error('CurseForge knows none of these game versions: ' + interfaces);
+  return { token, project, gameVersions };
+}
+
+async function upload() {
+  const { token, project, gameVersions } = await check();
   const file = `GifStrike-${version}.zip`, form = new FormData();
   form.set('metadata', JSON.stringify({ displayName: 'GifStrike ' + version, changelog: notes(read('CHANGELOG.txt'), version), changelogType: 'markdown', gameVersions, releaseType: 'release' }));
   form.set('file', new Blob([fs.readFileSync(path.join(root, 'dist', file))], { type: 'application/zip' }), file);
@@ -48,11 +54,13 @@ async function upload() {
 }
 
 if (require.main === module) {
-  if (process.argv[2] === 'upload') upload().catch((e) => { console.error(e.message); process.exit(1); });
+  const fail = (e) => { console.error(e.message); process.exit(1); };
+  if (process.argv[2] === 'upload') upload().catch(fail);
+  else if (process.argv[2] === 'check') check().then((r) => console.log('The token works. Game versions: ' + r.gameVersions)).catch(fail);
   else {
     fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
     fs.writeFileSync(path.join(root, 'dist', 'notes.md'), notes(read('CHANGELOG.txt'), version) + '\n');
     console.log('version=' + version);
   }
 }
-module.exports = { notes, gameVersion, pick, upload };
+module.exports = { notes, gameVersion, pick, check, upload };

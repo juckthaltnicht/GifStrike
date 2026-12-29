@@ -1,7 +1,7 @@
 /* node dev/test/release.test.js */
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), os = require('os');
-const { notes, gameVersion, pick, upload } = require('../release.js');
+const { notes, gameVersion, pick, check, upload } = require('../release.js');
 
 test('changelog: only the newest entry', () => {
   assert.equal(notes('1.2.0\n- New.\n- Better.\n\n1.1.0\n- Old.\n', '1.2.0'), '- New.\n- Better.');
@@ -22,6 +22,7 @@ test('upload: request as CurseForge documents it, errors are reported', async (t
   process.env.CF_API_TOKEN = 'test'; process.env.CF_PROJECT_ID = '123'; console.log = () => {};
   globalThis.fetch = async (url, o) => { calls.push([url, o]); return new Response(JSON.stringify(/versions$/.test(url) ? [{ id: 7, gameVersionTypeID: 88568, name: '1.60.1' }] : { id: 9 }), { status: /upload/.test(url) ? status : 200 }); };
   try {
+    assert.deepEqual((await check()).gameVersions, [7]); assert.equal(calls.length, 1, 'a check uploads nothing'); calls.length = 0;
     await upload();
     const [url, o] = calls[1], m = JSON.parse(o.body.get('metadata'));
     assert.equal(url, 'https://wow.curseforge.com/api/projects/123/upload-file'); assert.equal(o.method, 'POST'); assert.equal(o.headers['X-Api-Token'], 'test');
