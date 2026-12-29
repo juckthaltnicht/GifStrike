@@ -1,0 +1,14 @@
+{
+  "name": "gifstrike",
+  "private": true,
+  "description": "World of Warcraft add-on that plays your own GIFs on kills, crits, loot and more",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "test": "node --test dev/test/addon.test.js dev/test/converter.test.js",
+    "build": "node dev/build.js",
+    "art": "node dev/art.js"
+  }
+}

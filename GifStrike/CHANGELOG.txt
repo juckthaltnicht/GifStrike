@@ -1,0 +1,17 @@
+1.2.1
+- License added: PolyForm Noncommercial 1.0.0. You may change and share GifStrike for noncommercial purposes.
+
+1.2.0
+- Converter: a window shows each step after the ZIP download.
+- Converter: new button for the AddOns folder next to the ZIP download.
+- New GIFs only need /reload. The texts no longer ask for a restart.
+
+1.1.0
+- Converter: your saved GIFs now appear as soon as you open the page.
+- Converter: the AddOns folder is remembered. Its path is copied for you the first time.
+- Converter: the ZIP download no longer drops earlier GIFs from the list.
+- "Add GIFs" has a button for the link to the converter.
+- Long texts get smaller instead of being cut off.
+
+1.0.0
+- First version.

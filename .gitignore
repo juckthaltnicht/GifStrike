@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.claude/
+.e2e-*/
+# Written by dev/build.js
+GifStrike/Converter/
+GifStrike/LICENSE.txt

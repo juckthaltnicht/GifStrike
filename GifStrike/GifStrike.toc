@@ -1,0 +1,42 @@
+## Interface: 16001, 16002, 120107, 120200
+## Title: Gif|cffffd23fStrike|r
+## Notes: Plays your own GIFs on kills, crits, loot, level-ups and more.
+## Notes-deDE: Spielt deine eigenen GIFs bei Kills, Crits, Beute, Levelaufstiegen und mehr ab.
+## Notes-frFR: Joue vos propres GIF lors des victimes, critiques, butins, montées de niveau et plus.
+## Notes-esES: Reproduce tus propios GIF con muertes, críticos, botín, subidas de nivel y más.
+## Notes-esMX: Reproduce tus propios GIF con muertes, críticos, botín, subidas de nivel y más.
+## Notes-itIT: Riproduce le tue GIF per uccisioni, critici, bottino, passaggi di livello e altro.
+## Notes-ptBR: Reproduz seus próprios GIFs em abates, críticos, saques, subidas de nível e mais.
+## Notes-ruRU: Показывает ваши GIF при убийствах, критах, добыче, новых уровнях и не только.
+## Notes-koKR: 처치, 치명타, 전리품, 레벨 업 등에 나만의 GIF를 재생합니다.
+## Notes-zhCN: 在击杀、暴击、拾取、升级等时刻播放你自己的 GIF。
+## Notes-zhTW: 在擊殺、致命一擊、拾取、升級等時刻播放你自己的 GIF。
+## Author: GifStrike
+## Version: 1.2.1
+## X-License: PolyForm-Noncommercial-1.0.0
+## IconTexture: Interface\AddOns\GifStrike\Media\logo.tga
+## SavedVariables: GifStrikeDB
+## OptionalDeps: GifStrike_Library, LibSharedMedia-3.0
+## AddonCompartmentFunc: GifStrike_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: GifStrike_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: GifStrike_OnCompartmentLeave
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Media\Builtin.lua
+Core\Media.lua
+Core\Triggers.lua
+Core\Database.lua
+Core\Player.lua
+UI\Widgets.lua
+UI\Mover.lua
+UI\Window.lua
+Core\Main.lua
