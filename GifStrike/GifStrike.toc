@@ -12,11 +12,11 @@
 ## Notes-zhCN: 在击杀、暴击、拾取、升级等时刻播放你自己的 GIF。
 ## Notes-zhTW: 在擊殺、致命一擊、拾取、升級等時刻播放你自己的 GIF。
 ## Author: GifStrike
-## Version: 1.3.0
+## Version: 1.4.0
 ## X-License: PolyForm-Noncommercial-1.0.0
 ## IconTexture: Interface\AddOns\GifStrike\Media\logo.tga
 ## SavedVariables: GifStrikeDB
-## OptionalDeps: GifStrike_Library, LibSharedMedia-3.0
+## OptionalDeps: GifStrike_Library, XPAtelier_Library, LibSharedMedia-3.0
 ## AddonCompartmentFunc: GifStrike_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: GifStrike_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: GifStrike_OnCompartmentLeave

@@ -3,6 +3,39 @@ local _, ns = ...
 
 ns.News = {
 	{
+		version = "1.4.0",
+		enUS = {
+			"Your pictures and GIFs from the add-on XP Atelier now show up in GifStrike by themselves. The other way round already worked.",
+		},
+		deDE = {
+			"Deine Bilder und GIFs aus dem Add-on XP Atelier erscheinen jetzt von selbst auch in GifStrike. Umgekehrt ging das schon.",
+		},
+		frFR = {
+			"Vos images et GIF de l'add-on XP Atelier apparaissent maintenant d'eux-mêmes dans GifStrike. L'inverse fonctionnait déjà.",
+		},
+		esES = {
+			"Tus imágenes y GIF del add-on XP Atelier ahora aparecen solos en GifStrike. Al revés ya funcionaba.",
+		},
+		itIT = {
+			"Le tue immagini e GIF dell'add-on XP Atelier ora compaiono da sole in GifStrike. Il contrario funzionava già.",
+		},
+		ptBR = {
+			"Suas imagens e GIFs do add-on XP Atelier agora aparecem sozinhos no GifStrike. O contrário já funcionava.",
+		},
+		ruRU = {
+			"Ваши картинки и GIF из аддона XP Atelier теперь сами появляются в GifStrike. В обратную сторону это уже работало.",
+		},
+		koKR = {
+			"XP Atelier 애드온의 내 이미지와 GIF가 이제 GifStrike에도 자동으로 나타납니다. 반대 방향은 이미 지원되었습니다.",
+		},
+		zhCN = {
+			"你在 XP Atelier 插件中的图片和 GIF 现在会自动出现在 GifStrike 中。反方向早已支持。",
+		},
+		zhTW = {
+			"你在 XP Atelier 插件中的圖片和 GIF 現在會自動出現在 GifStrike 中。反方向早已支援。",
+		},
+	},
+	{
 		version = "1.3.0",
 		enUS = {
 			"GifStrike opens once after you install it.",

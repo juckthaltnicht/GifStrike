@@ -125,6 +125,15 @@ test('library: converter output loads, malformed entries do not', () => {
   assert.equal(up({ library: 'GifStrikeLibrary = { converter = "javascript:alert(1)" }' }).get('Media', 'converter'), undefined);
 });
 
+test('pictures made for XP Atelier show up as own GIFs, once if saved in both', () => {
+  const gif = (id, w = 64) => `{ id = "${id}", name = "${id}", file = "${id}.blp", w = ${w}, h = 32, sw = 256, sh = 64, cols = 2, n = 2, d = 100 }`;
+  const w = up({ library: `GifStrikeLibrary = { gifs = { ${gif('both')}, ${gif('other')} } } XPAtelierLibrary = { gifs = { ${gif('both')}, ${gif('other', 100)}, ${gif('bar')}, 5, { id = "x", file = "../x.blp" } } }` }), gifs = w.get('Media', 'gifs');
+  assert.equal(w.get('Media', 'order').n, 14); assert.equal(gifs.get('xp:both'), gifs.get('my:both')); assert.notEqual(gifs.get('xp:other'), gifs.get('my:other')); assert.equal(gifs.get('xp:x'), undefined); assert.equal(gifs.get('xp:bar').get('own'), true); assert.match(gifs.get('xp:bar').get('path'), /XPAtelier_Library\\bar\.blp$/);
+  on(w, 'kill', { source: 'xp:bar' }); w.fire('PARTY_KILL', 'Player-1-AAAA', 'x'); assert.deepEqual(names(w), ['bar']);
+  w.lua('SlashCmdList.GIFSTRIKE("") local _, ns = ... ns.UI.Open("library")'); assert.ok(w.byText(w.G.get('GifStrikeWindow'), 'bar')); for (const lib of ['5', '{ gifs = 5 }', '{}']) up({ library: 'XPAtelierLibrary = ' + lib });
+  const still = up({ library: 'XPAtelierLibrary = { gifs = { { id = "pic", name = "Pic", file = "pic.blp", w = 256, h = 248, sw = 256, sh = 256, cols = 1, n = 1, d = 100 } } }' }); assert.equal(still.get('Media', 'gifs', 'xp:pic').get('length'), 2);
+});
+
 test('window: every page and control works', () => {
   const w = up({ library: 'GifStrikeLibrary = { gifs = { { id = "one", name = "One", file = "one.blp", w = 64, h = 32, sw = 64, sh = 64, cols = 1, n = 2, d = 100 } } }' }); w.lua('SlashCmdList.GIFSTRIKE("")'); const win = w.G.get('GifStrikeWindow'); assert.ok(w.visible(win));
   const page = (k) => w.lua(`local _, ns = ... ns.UI.Open("${k}")`);
@@ -193,7 +202,7 @@ test('texts fit in every language', () => {
 
 test('only documented API is used, and no stray globals', () => {
   const w = up(); const g = [...w.used], ok = new Set(['GifStrikeDB', 'GifStrike_OnCompartmentClick', 'GifStrike_OnCompartmentEnter', 'GifStrike_OnCompartmentLeave', 'SLASH_GIFSTRIKE1', 'SLASH_GIFSTRIKE2']);
-  assert.deepEqual(g.filter((n) => n[0] === '=' && !ok.has(n.slice(1))), []); assert.deepEqual(g.filter((n) => n[0] !== '=' && w.G.get(n) === undefined && !['GifStrikeLibrary', 'LibStub', 'GetSpellInfo', 'GetItemInfo', 'GetAddOnMetadata'].includes(n)), []);
+  assert.deepEqual(g.filter((n) => n[0] === '=' && !ok.has(n.slice(1))), []); assert.deepEqual(g.filter((n) => n[0] !== '=' && w.G.get(n) === undefined && !['GifStrikeLibrary', 'XPAtelierLibrary', 'LibStub', 'GetSpellInfo', 'GetItemInfo', 'GetAddOnMetadata'].includes(n)), []);
   const docs = process.env.APIDOCS; if (!docs) return; const text = fs.readdirSync(docs).map((f) => fs.readFileSync(path.join(docs, f), 'utf8')).join('\n');
   const methods = new Set(); for (const d of ['Core', 'UI']) for (const f of fs.readdirSync(path.join(ADDON, d))) for (const m of fs.readFileSync(path.join(ADDON, d, f), 'utf8').matchAll(/[\w\])]:([A-Z]\w+)\(/g)) methods.add(m[1]);
   const own = new Set(['Refresh', 'SetGif', 'Still', 'Animate', 'SetItems', 'SetContentHeight', 'ScrollToTop', 'Fill', 'Header', 'Slider', 'Toggle', 'Dropdown', 'Edit', 'Buttons', 'Update', 'Open', 'Close', 'List', 'Fetch', 'Load', 'LoadShared', 'AddSound', 'PlaySound', 'Get', 'Find', 'Create', 'Delete', 'IndexOf', 'Resolve', 'SourceName', 'Fire', 'Kill', 'UnitCombat', 'ParseSpells', 'SpellCast', 'Loot', 'Start', 'Show', 'Play', 'StopAll', 'Preload', 'ResetTrigger', 'CopyLook', 'SetOwner', 'AddLine']);

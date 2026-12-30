@@ -6,6 +6,7 @@ A World of Warcraft add-on that plays your own GIFs on kills, crits, loot, level
 
 - 31 triggers, each with its own GIF, position, size, opacity, sound, chance and cooldown
 - Your own GIFs as files or links, through the included converter page
+- Shares your pictures with [XP Atelier](https://github.com/juckthaltnicht/XPAtelier), in both directions
 - GIF groups: random, shuffled or in order
 - 10 original animations included
 - 10 languages
@@ -27,6 +28,8 @@ The game cannot open GIF files or links. The converter page turns them into text
 1. Open `GifStrike\Converter\GifStrike-Converter.html` in Chrome or Edge.
 2. Drop GIFs on the page or paste a link, then click **Save to WoW**.
 3. Type `/reload` in the game.
+
+Pictures and GIFs you made for XP Atelier show up in GifStrike by themselves.
 
 The page runs on your computer and uploads nothing. It only downloads the links you paste.
 
@@ -82,6 +85,6 @@ GifStrike is a fan project. It is not affiliated with or endorsed by Blizzard En
 GifStrike spielt in World of Warcraft deine eigenen GIFs ab, zum Beispiel bei Kills, Crits, Beute oder Levelaufstiegen.
 
 - **Installieren:** Lade die ZIP-Datei unter **Releases** herunter und entpacke sie nach `Interface\AddOns`. Im Spiel öffnest du das Fenster mit `/gifs`.
-- **Eigene GIFs:** Öffne `GifStrike\Converter\GifStrike-Converter.html` in Chrome oder Edge, füge GIFs hinzu, speichere und gib im Spiel `/reload` ein.
+- **Eigene GIFs:** Öffne `GifStrike\Converter\GifStrike-Converter.html` in Chrome oder Edge, füge GIFs hinzu, speichere und gib im Spiel `/reload` ein. Bilder aus XP Atelier erscheinen von selbst auch in GifStrike und umgekehrt.
 - **Selbst bauen:** Installiere Node.js ab Version 22.2. Führe dann `npm test` und `npm run build` aus. Das fertige Paket liegt danach in `dist`.
 - **Lizenz:** Du darfst GifStrike verändern, weitergeben und hochladen, solange es nicht kommerziell ist. Kommerzielle Nutzung braucht eine Erlaubnis.

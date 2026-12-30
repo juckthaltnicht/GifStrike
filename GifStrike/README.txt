@@ -1,4 +1,4 @@
-GifStrike 1.3.0
+GifStrike 1.4.0
 ===============
 
 ENGLISH
@@ -14,6 +14,7 @@ Add your own GIFs
 
 Your GIFs are stored in their own folder, Interface\AddOns\GifStrike_Library.
 Updates of GifStrike never touch it.
+Pictures and GIFs you made for the add-on XP Atelier show up in GifStrike as well, and the other way round.
 The converter runs in your browser and uploads nothing. If you paste a link, it downloads that file.
 
 Commands
@@ -36,6 +37,7 @@ Eigene GIFs hinzufügen
 
 Deine GIFs liegen in einem eigenen Ordner, Interface\AddOns\GifStrike_Library.
 Updates von GifStrike rühren ihn nicht an.
+Bilder und GIFs, die du für das Add-on XP Atelier gemacht hast, erscheinen auch in GifStrike und umgekehrt.
 Der Konverter läuft in deinem Browser und lädt nichts hoch. Bei einem Link lädt er nur diese Datei herunter.
 
 Befehle

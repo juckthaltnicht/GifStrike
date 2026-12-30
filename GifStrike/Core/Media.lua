@@ -6,6 +6,7 @@ ns.Media = Media
 
 local ROOT = "Interface\\AddOns\\GifStrike\\Media\\"
 local LIBRARY = "Interface\\AddOns\\GifStrike_Library\\"
+local ATELIER = "Interface\\AddOns\\XPAtelier_Library\\"
 
 ns.TEX = ROOT .. "ui\\"
 ns.LOGO = ROOT .. "logo.tga"
@@ -60,6 +61,16 @@ function Media:Load()
 			if type(s) == "table" and type(s.id) == "string" and type(s.file) == "string" and s.file:match("^[a-z0-9_]+%.%a%w%w$") then
 				self:AddSound("my:" .. s.id, type(s.name) == "string" and s.name:gsub("|", "") or s.id, LIBRARY .. s.file)
 			end
+		end
+	end
+	-- Pictures the player made for the add-on XP Atelier. It reads ours in the same way.
+	local atelier = type(XPAtelierLibrary) == "table" and XPAtelierLibrary.gifs
+	for _, g in ipairs(type(atelier) == "table" and atelier or {}) do
+		local mine = type(g) == "table" and type(g.id) == "string" and self.gifs["my:" .. g.id]
+		if mine and mine.w == g.w and mine.h == g.h and mine.n == g.n then
+			self.gifs["xp:" .. g.id] = mine -- saved in both: shown once
+		else
+			addGif("xp:", ATELIER, g, true)
 		end
 	end
 	for _, g in ipairs(ns.BuiltinGifs) do
